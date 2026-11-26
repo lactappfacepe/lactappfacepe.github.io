@@ -4,34 +4,83 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#1F6FD9" />
   <title>Lote | LactApp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, sans-serif;
-           background: #F4F7FB; color: #14213D; display: flex; justify-content: center; padding: 20px; box-sizing: border-box; }
-    main { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 14px; }
-    .card { background: #fff; border: 1px solid #D9E2EE; border-radius: 16px; padding: 18px; }
-    .centro { text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; }
-    h1 { font-size: 20px; margin: 0; color: #1F6FD9; }
-    h2 { font-size: 15px; margin: 0 0 10px; }
-    p { margin: 0; color: #6B7280; line-height: 1.5; font-size: 14px; }
-    .linha { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid #EEF2F7; font-size: 14px; }
-    .linha:first-of-type { border-top: 0; }
-    .rotulo { color: #6B7280; }
-    .valor { font-weight: 600; text-align: right; }
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 12px; color: #fff; font-size: 12px; font-weight: 600; }
-    .codigo { font-size: 18px; color: #14213D; font-weight: 700; }
-    input { width: 100%; box-sizing: border-box; height: 46px; border: 1px solid #D9E2EE; border-radius: 12px;
-            padding: 0 14px; font-size: 16px; background: #F4F7FB; }
-    button { width: 100%; height: 48px; border: 0; border-radius: 24px; background: #1F6FD9; color: #fff;
-             font-size: 16px; font-weight: 600; cursor: pointer; }
-    .erro { color: #D64545; font-size: 14px; }
-    .aviso { font-size: 12px; color: #6B7280; line-height: 1.5; }
-    .oculto { display: none; }
+    :root {
+      --azul: #1F6FD9; --azul-suave: #EAF2FD; --texto: #0F1B2D; --texto-2: #475467; --mudo: #7A8699;
+      --fundo: #F5F7FA; --fundo-2: #EDF1F6; --borda: #E3E8EF;
+      --verde: #1E9E66; --verde-suave: #E6F6EE; --verde-forte: #11734A;
+      --amarelo: #E0A100; --amarelo-suave: #FDF5DD; --amarelo-forte: #8A5A00;
+      --vermelho: #D64545; --vermelho-suave: #FCEAEA; --vermelho-forte: #A82A2A;
+      --cinza: #7A8699; --cinza-suave: #EDF1F6; --cinza-forte: #475467;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; font-family: Inter, system-ui, -apple-system, sans-serif;
+           background: var(--fundo); color: var(--texto); -webkit-font-smoothing: antialiased; }
+    header { background: var(--azul); color: #fff; padding: 18px 20px 56px; }
+    .topo { max-width: 520px; margin: 0 auto; display: flex; align-items: center; gap: 10px; }
+    .topo img { width: 32px; height: 32px; border-radius: 9px; background: #fff; }
+    .topo strong { font-size: 17px; font-weight: 600; }
+    .topo span { margin-left: auto; font-size: 12px; opacity: .85; }
+    main { max-width: 520px; margin: -40px auto 0; padding: 0 16px 32px; display: flex; flex-direction: column; gap: 14px; }
+    .card { background: #fff; border: 1px solid var(--borda); border-radius: 18px; padding: 18px; }
+    .sombra { box-shadow: 0 4px 14px rgba(11, 37, 69, .06); }
+    .centro { text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+    h1 { font-size: 20px; line-height: 26px; margin: 0; font-weight: 600; letter-spacing: -.3px; }
+    h2 { font-size: 16px; margin: 0 0 6px; font-weight: 600; }
+    p { margin: 0; color: var(--texto-2); line-height: 1.5; font-size: 14px; }
+    .hero { display: flex; align-items: center; gap: 14px; }
+    .hero .icone { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+                   color: #fff; font-size: 24px; font-weight: 700; flex-shrink: 0; }
+    .hero small { display: block; font-size: 12px; color: var(--mudo); margin-bottom: 2px; }
+    .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+    .grade div small { display: block; font-size: 12px; color: var(--mudo); }
+    .grade div b { font-size: 14px; font-weight: 500; }
+    .param { padding: 12px 0; border-top: 1px solid var(--borda); display: flex; flex-direction: column; gap: 8px; }
+    .param:first-of-type { border-top: 0; padding-top: 4px; }
+    .param .linha { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
+    .param .linha b { font-weight: 600; }
+    .trilho { position: relative; height: 8px; border-radius: 4px; background: var(--fundo-2); }
+    .zona { position: absolute; top: 0; bottom: 0; border-radius: 4px; }
+    .marcador { position: absolute; top: -5px; width: 4px; height: 18px; margin-left: -2px; border-radius: 2px; border: 1px solid #fff; }
+    .escala { display: flex; justify-content: space-between; font-size: 11px; color: var(--mudo); }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; align-self: flex-start; }
+    .badge i { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+    input { width: 100%; height: 50px; border: 1px solid var(--borda); border-radius: 10px; padding: 0 14px;
+            font: inherit; font-size: 16px; background: var(--fundo); }
+    input:focus { outline: none; border-color: var(--azul); background: #fff; }
+    button { width: 100%; height: 50px; border: 0; border-radius: 999px; background: var(--azul); color: #fff;
+             font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+    button.secundario { background: #fff; color: var(--azul); border: 1px solid #CBD4E0; }
+    button:disabled { opacity: .6; }
+    .erro { color: var(--vermelho-forte); font-size: 13px; }
+    .aviso { font-size: 12px; color: var(--mudo); line-height: 1.5; padding: 0 4px; }
+    footer { text-align: center; font-size: 12px; color: var(--mudo); }
+    @media print {
+      body { background: #fff; }
+      header { background: #fff; color: var(--texto); padding: 0 0 12px; border-bottom: 1px solid var(--borda); }
+      .topo img { border: 1px solid var(--borda); }
+      main { margin-top: 12px; }
+      .card { break-inside: avoid; box-shadow: none; }
+      .nao-imprimir { display: none !important; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
   </style>
 </head>
 <body>
+<header>
+  <div class="topo">
+    <img src="lactapp-logo.png" alt="" />
+    <strong>LactApp</strong>
+    <span>Resultado de análise do leite</span>
+  </div>
+</header>
 <main id="app">
-  <div class="card centro"><p>Carregando lote...</p></div>
+  <div class="card centro sombra"><p>Carregando lote...</p></div>
 </main>
 
 <script>
@@ -40,16 +89,25 @@
   const CHAVE_PUBLICA = "sb_publishable_KQZYKAG-dieiMXebnt7jIQ_stsibnQg";
   const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-  const ROTULO_PARAMETRO = {
-    temperatura: "Temperatura do leite (°C)", ph: "Potencial hidrogeniônico (pH)",
-    acidez: "Acidez titulável (°D)", densidade: "Densidade (g/mL)",
-    gordura: "Teor de gordura (%)", proteina: "Teor de proteína (%)",
-    cbt: "Contagem bacteriana total (UFC/mL)", amido: "Presença de amido",
-    neutralizantes: "Neutralizantes", peroxido: "Peróxido",
+  // Rótulos e faixas: mantenha iguais aos de src/services/qualidade.ts no app.
+  const PARAMETRO = {
+    temperatura: ["Temperatura", "°C"], ph: ["pH", ""], acidez: ["Acidez titulável", "°D"],
+    densidade: ["Densidade", "g/mL"], gordura: ["Gordura", "%"], proteina: ["Proteína", "%"],
+    cbt: ["Contagem bacteriana", "UFC/mL"], amido: ["Amido", ""], neutralizantes: ["Neutralizantes", ""], peroxido: ["Peróxido", ""],
   };
-  const ROTULO_STATUS = { dentro: "Dentro do padrão", atencao: "Atenção", fora: "Fora do padrão", sem_referencia: "Sem referência" };
-  const CORES_STATUS = { dentro: "#22A06B", atencao: "#E0A100", fora: "#D64545", sem_referencia: "#6B7280" };
-  const TIPOS = { completa: "Análise Completa", bacteriana: "Contagem Bacteriana", densidade: "Densidade e Pureza" };
+  const FAIXAS = {
+    ph: { escala: [6.0, 7.4], ideal: [6.6, 6.8], atencao: [6.4, 7.0], descricao: "ideal 6,6 a 6,8" },
+    gordura: { escala: [2.0, 5.0], ideal: [3.0, 5.0], atencao: [2.5, 5.0], descricao: "mínimo 3,0 %" },
+    proteina: { escala: [2.0, 4.5], ideal: [2.9, 4.5], atencao: [2.5, 4.5], descricao: "mínimo 2,9 %" },
+    temperatura: { escala: [0, 14], ideal: [0, 7], atencao: [0, 10], descricao: "máximo 7 °C" },
+  };
+  const STATUS = {
+    dentro: { rotulo: "Dentro do padrão", cor: "--verde", icone: "✓" },
+    atencao: { rotulo: "Atenção", cor: "--amarelo", icone: "!" },
+    fora: { rotulo: "Fora do padrão", cor: "--vermelho", icone: "✕" },
+    sem_referencia: { rotulo: "Sem referência", cor: "--cinza", icone: "–" },
+  };
+  const TIPOS = { completa: "Análise completa", bacteriana: "Contagem bacteriana", densidade: "Densidade e pureza" };
 
   const app = document.getElementById("app");
   const token = new URLSearchParams(location.search).get("t");
@@ -68,14 +126,48 @@
   }
   const texto = (t) => document.createTextNode(String(t ?? "—"));
   const mostrar = (...nodes) => { app.replaceChildren(...nodes); };
+  const st = (s) => STATUS[s] || STATUS.sem_referencia;
   const cartaoMensagem = (titulo, corpo) =>
-    el("div", { className: "card centro" }, [el("h1", {}, [texto(titulo)]), el("p", {}, [texto(corpo)])]);
+    el("div", { className: "card centro sombra" }, [el("h1", {}, [texto(titulo)]), el("p", {}, [texto(corpo)])]);
 
   const dataBr = (iso) => {
     if (!iso) return null;
     const [a, m, d] = iso.split("-");
     return `${d}/${m}/${a}`;
   };
+  const numero = (v) => { const n = Number(String(v ?? "").trim().replace(",", ".")); return Number.isFinite(n) && String(v).trim() ? n : null; };
+  const pct = (v, [i, f]) => Math.min(100, Math.max(0, ((v - i) / (f - i)) * 100));
+  const virgula = (v) => String(v).replace(".", ",");
+
+  function formatar(chave, valor) {
+    if (["amido", "neutralizantes", "peroxido"].includes(chave)) {
+      const t = String(valor).trim().toLowerCase();
+      return t.startsWith("pos") ? "Positivo" : t.startsWith("neg") ? "Negativo" : valor;
+    }
+    const unidade = (PARAMETRO[chave] || [])[1];
+    return unidade ? `${virgula(valor)} ${unidade}` : virgula(valor);
+  }
+
+  function badge(status) {
+    const s = st(status);
+    return el("span", { className: "badge", style: `background:var(${s.cor}-suave);color:var(${s.cor}-forte)` },
+      [el("i", { style: `background:var(${s.cor})` }), texto(s.rotulo)]);
+  }
+
+  function barra(chave, valor, status) {
+    const f = FAIXAS[chave];
+    const n = numero(valor);
+    if (!f || n === null) return null;
+    const zona = (z, cor) => el("div", { className: "zona", style: `left:${pct(z[0], f.escala)}%;width:${pct(z[1], f.escala) - pct(z[0], f.escala)}%;background:${cor}` });
+    return el("div", { style: "display:flex;flex-direction:column;gap:4px" }, [
+      el("div", { className: "trilho" }, [
+        zona(f.atencao, "var(--amarelo-suave)"),
+        zona(f.ideal, "#C9EBD9"),
+        el("div", { className: "marcador", style: `left:${pct(n, f.escala)}%;background:var(${st(status).cor})` }),
+      ]),
+      el("div", { className: "escala" }, [el("span", {}, [texto(virgula(f.escala[0]))]), el("span", {}, [texto(f.descricao)]), el("span", {}, [texto(virgula(f.escala[1]))])]),
+    ]);
+  }
 
   async function consultar(senha) {
     const resposta = await fetch(`${SUPABASE_URL}/rest/v1/rpc/consultar_lote_publico`, {
@@ -88,10 +180,13 @@
   }
 
   function formularioSenha(erro) {
-    const input = el("input", { type: "password", name: "senha", placeholder: "Senha", required: true, minLength: 6, autocomplete: "off" });
-    const botao = el("button", { type: "submit" }, [texto("Ver lote")]);
-    const form = el("form", { className: "card", style: "display:flex;flex-direction:column;gap:12px" }, [
-      el("p", {}, [texto("Digite a senha informada por quem enviou este lote.")]),
+    const input = el("input", { type: "password", name: "senha", placeholder: "Senha do lote", required: true, minLength: 6, autocomplete: "off" });
+    const botao = el("button", { type: "submit" }, [texto("Ver resultado")]);
+    const form = el("form", { className: "card sombra", style: "display:flex;flex-direction:column;gap:14px" }, [
+      el("div", { className: "centro" }, [
+        el("h1", {}, [texto("Lote protegido")]),
+        el("p", {}, [texto("Digite a senha informada por quem enviou este lote.")]),
+      ]),
       input,
       ...(erro ? [el("p", { className: "erro" }, [texto(erro)])] : []),
       botao,
@@ -100,70 +195,79 @@
       e.preventDefault();
       botao.disabled = true;
       try {
-        const r = await consultar(input.value);
-        tratar(r, input.value);
+        tratar(await consultar(input.value));
       } catch {
-        mostrar(formularioSenha("Não foi possível verificar a senha. Tente novamente."));
+        mostrar(formularioSenha("Não foi possível verificar a senha. Tente de novo."));
       }
     });
-    return el("div", {}, [
-      el("div", { className: "card centro" }, [el("h1", {}, [texto("Lote protegido por senha")])]),
-      form,
-    ]);
+    return form;
+  }
+
+  function resumo(lote) {
+    const lista = Object.values(lote.indicadores || {});
+    const avaliados = lista.filter((s) => s !== "sem_referencia").length;
+    const foraIdeal = lista.filter((s) => s === "atencao" || s === "fora").length;
+    if (!avaliados) return "Nenhum parâmetro com faixa de referência definida.";
+    if (lote.status === "dentro") return avaliados === 1 ? "O parâmetro avaliado está dentro da faixa." : `Todos os ${avaliados} parâmetros avaliados estão dentro da faixa.`;
+    return `${foraIdeal} de ${avaliados} parâmetro${avaliados > 1 ? "s" : ""} fora da faixa ideal.`;
   }
 
   function renderLote(lote) {
-    const badge = (status) => el("span", { className: "badge", style: `background:${CORES_STATUS[status] || CORES_STATUS.sem_referencia}` }, [texto(ROTULO_STATUS[status] || ROTULO_STATUS.sem_referencia)]);
+    const s = st(lote.status);
+    document.title = `Lote ${lote.codigo} | LactApp`;
 
-    const linhasIdentificacao = [
-      ["Código", lote.codigo],
+    const hero = el("div", { className: "card sombra", style: `background:var(${s.cor}-suave);border-color:transparent` }, [
+      el("div", { className: "hero" }, [
+        el("div", { className: "icone", style: `background:var(${s.cor})` }, [texto(s.icone)]),
+        el("div", {}, [
+          el("small", {}, [texto(`Lote ${lote.codigo}`)]),
+          el("h1", { style: `color:var(${s.cor}-forte)` }, [texto(s.rotulo)]),
+          el("p", { style: `color:var(${s.cor}-forte)` }, [texto(resumo(lote))]),
+        ]),
+      ]),
+    ]);
+
+    const valores = { ...(lote.temperatura_c != null ? { temperatura: String(lote.temperatura_c) } : {}), ...(lote.valores || {}) };
+    const resultados = Object.entries(valores).map(([chave, valor]) => {
+      const status = (lote.indicadores || {})[chave] || "sem_referencia";
+      const nome = (PARAMETRO[chave] || [chave])[0];
+      const destaque = status === "atencao" || status === "fora";
+      return el("div", { className: "param" }, [
+        el("div", { className: "linha" }, [
+          el("span", {}, [texto(nome)]),
+          el("b", { style: destaque ? `color:var(${st(status).cor}-forte)` : "" }, [texto(formatar(chave, valor))]),
+        ]),
+        barra(chave, valor, status) || badge(status),
+      ]);
+    });
+
+    const info = [
       ["Tipo de análise", TIPOS[lote.tipo] || lote.tipo],
       ["Produto", lote.produto],
-      ["Data da coleta", dataBr(lote.data_coleta)],
-      ["Horário", lote.hora_coleta],
+      ["Coleta", [dataBr(lote.data_coleta), lote.hora_coleta].filter(Boolean).join(" · ")],
       ["Origem", lote.origem],
-      ["Temperatura", lote.temperatura_c != null ? `${lote.temperatura_c} °C` : null],
       ["Raça", lote.raca],
-      ["Número de animais", lote.numero_animais != null ? String(lote.numero_animais) : null],
+      ["Animais", lote.numero_animais != null ? String(lote.numero_animais) : null],
       ["Ordenha", lote.ordenha],
-    ].filter(([, v]) => v)
-     .map(([r, v]) => el("div", { className: "linha" }, [el("span", { className: "rotulo" }, [texto(r)]), el("span", { className: "valor" }, [texto(v)])]));
-
-    const resultados = Object.entries(lote.valores || {}).map(([chave, valor]) =>
-      el("div", { className: "linha" }, [
-        el("span", { className: "rotulo" }, [texto(ROTULO_PARAMETRO[chave] || chave)]),
-        el("span", { className: "valor" }, [texto(valor), texto(" "), badge((lote.indicadores || {})[chave] || "sem_referencia")]),
-      ])
-    );
+    ].filter(([, v]) => v).map(([r, v]) => el("div", {}, [el("small", {}, [texto(r)]), el("b", {}, [texto(v)])]));
 
     mostrar(
-      el("div", { className: "card centro" }, [
-        el("h1", {}, [texto("Dados do lote")]),
-        badge(lote.status),
-        el("p", { className: "codigo" }, [texto(lote.codigo)]),
-      ]),
-      el("div", { className: "card" }, [el("h2", {}, [texto("Identificação")]), ...linhasIdentificacao]),
-      el("div", { className: "card" }, [
-        el("h2", {}, [texto("Resultados laboratoriais")]),
-        ...(resultados.length ? resultados : [el("p", {}, [texto("Nenhum resultado registrado.")])]),
-      ]),
-      el("p", { className: "aviso" }, [texto("Os valores foram informados pelo laboratório responsável. As situações indicadas são calculadas a partir de faixas de referência e não substituem o laudo laboratorial.")]),
+      hero,
+      el("div", { className: "card" }, [el("h2", {}, [texto("Resultados")]), ...(resultados.length ? resultados : [el("p", {}, [texto("Nenhum resultado registrado.")])])]),
+      el("div", { className: "card" }, [el("h2", { style: "margin-bottom:14px" }, [texto("Amostra")]), el("div", { className: "grade" }, info)]),
+      el("p", { className: "aviso" }, [texto("Os valores foram informados pelo laboratório responsável. A classificação usa faixas de referência e não substitui o laudo laboratorial.")]),
+      el("button", { className: "secundario nao-imprimir", type: "button", onclick: () => window.print() }, [texto("Imprimir ou salvar em PDF")]),
+      el("footer", {}, [texto(`Consultado em ${new Date().toLocaleString("pt-BR")} · LactApp · Projeto FACEPE`)]),
     );
   }
 
-  function tratar(r, senhaDigitada) {
+  function tratar(r) {
     switch (r.status) {
-      case "ok":
-        renderLote(r.lote);
-        break;
-      case "senha_necessaria":
-        mostrar(formularioSenha());
-        break;
-      case "senha_incorreta":
-        mostrar(formularioSenha("Senha incorreta. Tente novamente."));
-        break;
+      case "ok": renderLote(r.lote); break;
+      case "senha_necessaria": mostrar(formularioSenha()); break;
+      case "senha_incorreta": mostrar(formularioSenha("Senha incorreta. Tente de novo.")); break;
       case "bloqueado":
-        mostrar(cartaoMensagem("Acesso temporariamente bloqueado", "Muitas tentativas com senha incorreta. Tente novamente em alguns minutos."));
+        mostrar(cartaoMensagem("Acesso temporariamente bloqueado", "Muitas tentativas com senha incorreta. Tente de novo em alguns minutos."));
         break;
       default:
         mostrar(cartaoMensagem("Lote não encontrado", "Este QR code não corresponde a um lote válido. O link pode ter sido substituído por um novo."));
@@ -178,7 +282,7 @@
     try {
       tratar(await consultar(null));
     } catch {
-      mostrar(cartaoMensagem("Não foi possível carregar o lote", "Tente novamente em instantes."));
+      mostrar(cartaoMensagem("Não foi possível carregar o lote", "Verifique a conexão e tente de novo em instantes."));
     }
   })();
 </script>
