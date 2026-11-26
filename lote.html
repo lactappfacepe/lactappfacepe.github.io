@@ -147,7 +147,7 @@
         el("h2", {}, [texto("Resultados laboratoriais")]),
         ...(resultados.length ? resultados : [el("p", {}, [texto("Nenhum resultado registrado.")])]),
       ]),
-      el("p", { className: "aviso" }, [texto("Os valores foram informados pelo laboratório responsável. A classificação usa faixas de referência de partida e não substitui laudo ou validação de um responsável técnico.")]),
+      el("p", { className: "aviso" }, [texto("Os valores foram informados pelo laboratório responsável. As situações indicadas são calculadas a partir de faixas de referência e não substituem o laudo laboratorial.")]),
     );
   }
 

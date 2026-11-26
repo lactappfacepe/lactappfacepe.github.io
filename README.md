@@ -1,6 +1,14 @@
-# LactApp: página pública do lote
+# Páginas públicas do LactApp
 
-Página estática que mostra os dados de um lote a partir do link do QR code.
-Ela consulta o banco do Supabase pelo navegador, usando apenas a chave publicável.
+Este diretório é o conteúdo do repositório `lactappfacepe.github.io`, publicado com GitHub Pages.
 
-Endereço final: `https://SEU_USUARIO.github.io/lactapp-lote/lote.html?t=TOKEN`
+Arquivos e endereços:
+
+- `lote.html`: página pública do QR code (https://lactappfacepe.github.io/lote.html?t=TOKEN)
+- `conta.html`: confirmação de e-mail e redefinição de senha (https://lactappfacepe.github.io/conta.html)
+- `politica-de-privacidade.html`: https://lactappfacepe.github.io/politica-de-privacidade.html
+- `termos-de-uso.html`: https://lactappfacepe.github.io/termos-de-uso.html
+- `lactapp-logo.png`: logo usado nas páginas
+
+Para publicar: no repositório `lactappfacepe.github.io`, envie estes arquivos na raiz da branch `main`
+e confirme em Settings → Pages que a origem é a branch `main`, pasta `/ (root)`.
